@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    
+    <cloud-backup>
+        <!-- السماح بنسخ الإعدادات -->
+        <include domain="sharedpref" path="baytline_settings.xml"/>
+        
+        <!-- منع نسخ المكتبات المحملة -->
+        <exclude domain="external" path="Baytline/Downloaded_Lib/"/>
+    </cloud-backup>
+    
+    <device-transfer>
+        <!-- نقل كل شيء عند نقل الجهاز -->
+        <include domain="sharedpref" path="."/>
+        <include domain="database" path="."/>
+        <include domain="file" path="."/>
+        <include domain="external" path="Baytline/"/>
+    </device-transfer>
+    
+</data-extraction-rules>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+    <!-- === أسماء التطبيق === -->
+    <string name="app_name">Baytline IDE</string>
+    <string name="app_name_short">Baytline</string>
+    
+    <!-- === شاشات InternalFaces === -->
+    <string name="home_title">Baytline IDE</string>
+    <string name="libstore_title">متجر المكتبات</string>
+    <string name="preview_title">المعاينة المباشرة</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="stepcode_title">تنسيق الكود</string>
+    
+    <!-- === أزرار SBDP === -->
+    <string name="btn_build">بناء</string>
+    <string name="btn_run">تشغيل</string>
+    <string name="btn_debug">تصحيح</string>
+    <string name="btn_format">تنسيق</string>
+    <string name="btn_download">تحميل</string>
+    <string name="btn_save">حفظ</string>
+    <string name="btn_cancel">إلغاء</string>
+    
+    <!-- === رسائل BackStage === -->
+    <string name="msg_building">جاري البناء…</string>
+    <string name="msg_downloading">جاري التحميل…</string>
+    <string name="msg_running">جاري التشغيل…</string>
+    <string name="msg_formatting">جاري التنسيق…</string>
+    
+    <!-- === أخطاء SBDP === -->
+    <string name="error_no_internet">لا يوجد اتصال بالإنترنت</string>
+    <string name="error_build_failed">فشل البناء</string>
+    <string name="error_download_failed">فشل التحميل</string>
+    <string name="error_execution_failed">فشل التنفيذ</string>
+    
+    <!-- === نجاح SBDP === -->
+    <string name="success_build">تم البناء بنجاح</string>
+    <string name="success_download">تم التحميل بنجاح</string>
+    <string name="success_execution">تم التنفيذ بنجاح</string>
+    
+    <!-- === وصف الصلاحيات === -->
+    <string name="perm_storage_desc">يحتاج التطبيق صلاحية التخزين لحفظ المكتبات والمشاريع</string>
+    <string name="perm_internet_desc">يحتاج التطبيق صلاحية الإنترنت لتحميل المكتبات</string>
+    <string name="perm_vibrate_desc">يحتاج التطبيق صلاحية الاهتزاز للتأثيرات</string>
+    
+</resources>

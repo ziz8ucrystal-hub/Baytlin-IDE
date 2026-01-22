@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    
+    <!-- === ملفات SBDP التي يتم نسخها احتياطياً === -->
+    
+    <!-- إعدادات المستخدم -->
+    <include domain="sharedpref" path="baytline_settings.xml"/>
+    <include domain="sharedpref" path="baytline_themes.xml"/>
+    
+    <!-- قاعدة بيانات المكتبات -->
+    <include domain="database" path="baytline_libraries.db"/>
+    
+    <!-- مشاريع المستخدم -->
+    <include domain="external" path="Baytline/Projects/"/>
+    <include domain="external" path="Baytline/Formatted/"/>
+    
+    <!-- إعدادات BackStage -->
+    <include domain="file" path="baytline_config.json"/>
+    
+    <!-- === ملفات SBDP التي لا يتم نسخها === -->
+    
+    <!-- مكتبات محملة (كبيرة) -->
+    <exclude domain="external" path="Baytline/Downloaded_Lib/"/>
+    
+    <!-- ذاكرة تخزين مؤقت -->
+    <exclude domain="external" path="Baytline/Cache/"/>
+    <exclude domain="database" path="baytline_cache.db"/>
+    
+    <!-- ملفات مؤقتة -->
+    <exclude domain="file" path="temp/"/>
+    <exclude domain="external" path="Android/data/baytline.io/cache/"/>
+    
+</full-backup-content>

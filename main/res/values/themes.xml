@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+    <!-- === ثيم SBDP الأساسي === -->
+    <style name="Theme.BaytlineIDE" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- الألوان الأساسية -->
+        <item name="colorPrimary">@color/primary_yellow</item>
+        <item name="colorPrimaryVariant">@color/primary_yellow_dark</item>
+        <item name="colorOnPrimary">@color/primary_black</item>
+        
+        <!-- ألوان السطح -->
+        <item name="colorSurface">@color/surface_dark</item>
+        <item name="colorOnSurface">@color/on_surface_dark</item>
+        
+        <!-- الخلفية -->
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:statusBarColor">@color/primary_black</item>
+        <item name="android:navigationBarColor">@color/primary_black</item>
+        
+        <!-- الحواف -->
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        
+        <!-- الأنيميشن -->
+        <item name="android:windowAnimationStyle">@style/BaytlineWindowAnimations</item>
+        
+        <!-- الشكل -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Baytline.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Baytline.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Baytline.Large</item>
+    </style>
+    
+    <!-- === ثيم شفاف للأنيميشن === -->
+    <style name="Theme.BaytlineIDE.Transparent" parent="Theme.BaytlineIDE">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
+    
+    <!-- === ثيم حوار === -->
+    <style name="Theme.BaytlineIDE.Dialog" parent="Theme.BaytlineIDE">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowAnimationStyle">@style/BaytlineDialogAnimation</item>
+    </style>
+    
+    <!-- === ثيم كامل الشاشة === -->
+    <style name="Theme.BaytlineIDE.FullScreen" parent="Theme.BaytlineIDE">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+    
+    <!-- === أنيميشن النوافذ === -->
+    <style name="BaytlineWindowAnimations" parent="@android:style/Animation">
+        <item name="android:windowEnterAnimation">@anim/slide_in_bottom</item>
+        <item name="android:windowExitAnimation">@anim/slide_out_bottom</item>
+    </style>
+    
+    <!-- === أنيميشن الحوار === -->
+    <style name="BaytlineDialogAnimation" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/fade_in</item>
+        <item name="android:windowExitAnimation">@anim/fade_out</item>
+    </style>
+    
+    <!-- === أشكال SBDP === -->
+    <style name="ShapeAppearance.Baytline.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+    
+    <style name="ShapeAppearance.Baytline.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    
+    <style name="ShapeAppearance.Baytline.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    
+</resources>
