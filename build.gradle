@@ -10,13 +10,7 @@ buildscript {
     }
 }
 
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-        maven { url 'https://jitpack.io' }
-    }
-}
+// لم يعد هناك allprojects.repositories لأن المستودعات الآن في settings.gradle
 
 task clean(type: Delete) {
     delete rootProject.buildDir
