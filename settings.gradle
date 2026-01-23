@@ -7,7 +7,6 @@ pluginManagement {
 }
 
 dependencyResolutionManagement {
-    // تفضيل المستودعات المعرفة هنا
     repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
         google()
