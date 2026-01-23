@@ -1,0 +1,31 @@
+name: Build Baytline IDE APK
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: تحميل الكود
+      uses: actions/checkout@v3
+      
+    - name: إعداد JDK 11
+      uses: actions/setup-java@v3
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+    
+    - name: منح صلاحيات Gradle
+      run: chmod +x gradlew
+    
+    - name: بناء APK
+      run: ./gradlew assembleDebug
+      
+    - name: رفع APK
+      uses: actions/upload-artifact@v3
+      with:
+        name: Baytline-APK
+        path: main/build/outputs/apk/debug/main-debug.apk
