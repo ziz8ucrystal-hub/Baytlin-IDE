@@ -1,6 +1,5 @@
 name: Build Baytline
 
-# متى يتم تشغيل الـ workflow
 on:
   push:
     branches:
@@ -12,50 +11,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1️⃣ استنساخ المشروع
+      # 1. استنساخ المشروع
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      # 2️⃣ تثبيت Java (OpenJDK 17)
+      # 2. تثبيت Java (OpenJDK 17)
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v3
         with:
           distribution: temurin
           java-version: 17
 
-      # 3️⃣ توليد Gradle Wrapper إذا لم يكن موجود
-      - name: Generate Gradle Wrapper
-        run: |
-          if [ ! -f gradlew ]; then
-            echo "Creating Gradle Wrapper..."
-            gradle wrapper
-          else
-            echo "Gradle Wrapper already exists."
-          fi
+      # 3. تثبيت Gradle ديناميكيًا وإنشاء Wrapper مؤقت
+      - name: Install Gradle & Setup Wrapper
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: 8.4
+          wrapper: true
 
-      # 4️⃣ تنزيل كل المكتبات وبناء المشروع بالكامل
-      - name: Build project with Gradle
+      # 4. تنظيف المشروع وبناءه مع تحميل كل المكتبات
+      - name: Build project
         run: |
           chmod +x ./gradlew
-          # تنظيف المشروع أولًا لتجنب بقايا بناء سابق
-          ./gradlew clean
-          # تحميل كل المكتبات وضمان بناء كامل
-          ./gradlew build --refresh-dependencies --stacktrace
+          ./gradlew clean build --refresh-dependencies --stacktrace
 
-      # 5️⃣ أرشفة ملفات الـ APK (لو Android)
+      # 5. أرشفة ملفات APK (إن وجدت)
       - name: Archive APK
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: baytline-build
-          path: |
-            **/build/outputs/**/*.apk
-
-      # 6️⃣ (اختياري) أرشفة ملفات build كاملة للنسخ الاحتياطي
-      - name: Archive full build folder
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: baytline-full-build
-          path: |
-            **/build/**
+          path: "**/build/outputs/**/*.apk"
