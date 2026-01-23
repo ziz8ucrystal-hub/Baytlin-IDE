@@ -1,46 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- === أذونات SBDP === -->
-    
-    <!-- الإنترنت: لـ LibDirect و Dynamic One -->
     <uses-permission android:name="android.permission.INTERNET" />
-    
-    <!-- تخزين: لـ LibStore و Downloaded_Lib -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    
-    <!-- اهتزاز: لـ VibringEffect -->
     <uses-permission android:name="android.permission.VIBRATE" />
-    
-    <!-- حالة الشبكة: لفحص اتصال BackStage -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    
-    <!-- WiFi: لتحسين اتصال المكتبات -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    
-    <!-- منع السكون: أثناء BuildOff و CodeRunner -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    
+
     <!-- === مواصفات SBDP === -->
-    
-    <!-- دعم الشاشات المختلفة -->
     <supports-screens
         android:smallScreens="true"
         android:normalScreens="true"
         android:largeScreens="true"
         android:xlargeScreens="true"
-        android:anyDensity="true" />
-    
-    <!-- اتجاه اللغة العربية -->
-    <supports-screens android:requiresSmallestWidthDp="320" />
-    
+        android:anyDensity="true"
+        android:requiresSmallestWidthDp="320" />
+
     <!-- === تطبيق SBDP === -->
-    
     <application
         android:name=".BaytlineApplication"
         android:allowBackup="true"
+        android:largeHeap="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/Baytline"
@@ -49,9 +33,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.BaytlineIDE"
         android:usesCleartextTraffic="true"
+        android:allowNativeHeapPointerTagging="false"
         tools:targetApi="31"
         tools:ignore="GoogleAppIndexingWarning">
-        
+
         <!-- === النشاط الرئيسي (SBDP Entry Point) === -->
         <activity
             android:name=".MainActivity"
@@ -60,13 +45,12 @@
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTop">
-            
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            
-            <!-- استقبال ملفات الكود -->
+
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -75,8 +59,7 @@
                 <data android:mimeType="application/javascript" />
                 <data android:mimeType="application/json" />
             </intent-filter>
-            
-            <!-- استقبال ملفات Baytline Projects -->
+
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -85,8 +68,7 @@
                 <data android:pathPattern=".*\\.bproj" />
                 <data android:pathPattern=".*\\.bayt" />
             </intent-filter>
-            
-            <!-- Deep Links لـ Dynamic One -->
+
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -94,87 +76,72 @@
                 <data android:scheme="baytline"
                       android:host="dynamicone" />
             </intent-filter>
-            
+
         </activity>
-        
+
         <!-- === شاشات InternalFaces (SBDP Screens) === -->
-        
-        <!-- Home Screen -->
         <activity
             android:name=".io.FrontStage.InternalFaces.Home.HomeScreen"
             android:exported="false"
             android:theme="@style/Theme.BaytlineIDE.Transparent"
             android:configChanges="orientation|screenSize" />
-        
-        <!-- LibStore Screen -->
+
         <activity
             android:name=".io.FrontStage.InternalFaces.LibStore.LibStoreScreen"
             android:exported="false"
             android:theme="@style/Theme.BaytlineIDE.Dialog"
             android:configChanges="orientation|screenSize" />
-        
-        <!-- PreView Screen -->
+
         <activity
             android:name=".io.FrontStage.InternalFaces.PreView.PreViewScreen"
             android:exported="false"
             android:theme="@style/Theme.BaytlineIDE.FullScreen"
             android:configChanges="orientation|screenSize|keyboardHidden" />
-        
-        <!-- Settings Screen -->
+
         <activity
             android:name=".io.FrontStage.InternalFaces.Settings.SettingsScreen"
             android:exported="false"
             android:theme="@style/Theme.BaytlineIDE.Dialog"
             android:configChanges="orientation|screenSize" />
-        
-        <!-- StepCode Screen -->
+
         <activity
             android:name=".io.FrontStage.InternalFaces.StepCode.StepCodeScreen"
             android:exported="false"
             android:theme="@style/Theme.BaytlineIDE.Dialog"
             android:configChanges="orientation|screenSize" />
-        
+
         <!-- === خدمات BackStage (SBDP Services) === -->
-        
-        <!-- Build Service -->
         <service
             android:name=".io.BackStage.Building.InternalOff.BuildService"
             android:exported="false"
             android:enabled="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
-        
-        <!-- Library Download Service -->
+
         <service
             android:name=".io.BackStage.Libraries.LibStore.LibraryDownloadService"
             android:exported="false"
             android:enabled="true" />
-        
-        <!-- Code Execution Service -->
+
         <service
             android:name=".io.BackStage.Runners.CodeExecutionService"
             android:exported="false"
             android:enabled="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
-        
+
         <!-- === موفري المحتوى (SBDP Providers) === -->
-        
-        <!-- Library Provider -->
         <provider
             android:name=".io.BackStage.Libraries.LibStore.LibraryProvider"
             android:authorities="baytline.io.libraryprovider"
             android:exported="false"
             android:grantUriPermissions="true" />
-        
-        <!-- Project Provider -->
+
         <provider
             android:name=".io.BackStage.Building.InternalOff.ProjectProvider"
             android:authorities="baytline.io.projectprovider"
             android:exported="false"
             android:grantUriPermissions="true" />
-        
+
         <!-- === مستقبلي البث (SBDP Receivers) === -->
-        
-        <!-- Network State Receiver -->
         <receiver
             android:name=".io.BackStage.Connectivity.NetworkStateReceiver"
             android:exported="false">
@@ -182,8 +149,7 @@
                 <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
             </intent-filter>
         </receiver>
-        
-        <!-- Boot Completed Receiver -->
+
         <receiver
             android:name=".io.BackStage.Startup.BootReceiver"
             android:exported="false">
@@ -192,8 +158,7 @@
                 <action android:name="android.intent.action.QUICKBOOT_POWERON" />
             </intent-filter>
         </receiver>
-        
-        <!-- File Download Receiver -->
+
         <receiver
             android:name=".io.BackStage.Libraries.LibStore.DownloadReceiver"
             android:exported="false">
@@ -202,66 +167,45 @@
                 <action android:name="baytline.io.DOWNLOAD_ERROR" />
             </intent-filter>
         </receiver>
-        
+
         <!-- === ميزات SBDP === -->
-        
-        <!-- دعم وضع الألعاب -->
         <meta-data
             android:name="android.app.game_mode"
             android:value="unsupported" />
-        
-        <!-- دعم الشاشات القابلة للطي -->
+
         <meta-data
             android:name="android.max_aspect"
             android:value="2.4" />
-        
-        <!-- دعم التخزين المقسم -->
+
         <meta-data
             android:name="android.internal.storage"
             android:value="true" />
-        
-        <!-- === إعدادات SBDP === -->
-        
-        <!-- دعم وضع متعدد النوافذ -->
+
         <meta-data
             android:name="android.supports_picture_in_picture"
             android:value="false" />
-        
-        <!-- دعم الشاشة الكبيرة -->
+
         <meta-data
             android:name="android.allow_embedding"
             android:value="true" />
-        
-        <!-- === تكوينات SBDP === -->
-        
-        <!-- BackStage Thread Pool -->
+
         <meta-data
             android:name="baytline.backstage.threads"
             android:value="4" />
-        
-        <!-- LibStore Cache Size -->
+
         <meta-data
             android:name="baytline.libstore.cache_mb"
             android:value="100" />
-        
-        <!-- Build System Timeout -->
+
         <meta-data
             android:name="baytline.build.timeout_seconds"
             android:value="30" />
-        
-        <!-- === خصائص SBDP === -->
-        
-        <!-- Large Heap للبناء الثقيل -->
-        <application
-            android:largeHeap="true"
-            android:allowNativeHeapPointerTagging="false">
-        </application>
-        
+
         <!-- دعم البيانات الكبيرة -->
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false" />
-        
+
     </application>
 
 </manifest>
